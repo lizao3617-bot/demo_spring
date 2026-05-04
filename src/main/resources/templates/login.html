@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { width: 400px; margin: 100px auto; background: white; padding: 30px; border-radius: 10px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; padding: 10px; background: #ff69b4; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .error { color: red; text-align: center; }
+        .success { color: green; text-align: center; }
+        a { color: #ff69b4; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Вход в систему</h1>
+
+    <div id="error" class="error"></div>
+    <div id="success" class="success"></div>
+
+    <form method="POST" action="/login">
+        <input type="text" name="username" placeholder="Логин" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px">
+        <strong>Тестовые учетные данные:</strong><br>
+        👑 admin / admin - полный доступ<br>
+        👤 user / password - только просмотр
+    </p>
+</div>
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('error')) {
+        document.getElementById('error').innerHTML = 'Неверный логин или пароль';
+    }
+    if (urlParams.has('logout')) {
+        document.getElementById('success').innerHTML = 'Вы вышли из системы';
+    }
+</script>
+</body>
+</html>

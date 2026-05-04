@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Создание тако</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h1>Создайте свое тако</h1>
+<form method="POST" action="/design">
+    <div th:each="ingredient : ${ingredients}">
+        <input type="checkbox" name="ingredients" th:value="${ingredient.id}"/>
+        <span th:text="${ingredient.name}"></span><br/>
+    </div>
+
+    <label>Название тако:</label>
+    <input type="text" name="name" required/><br/><br/>
+
+    <button type="submit">Добавить тако в заказ</button>
+</form>
+</body>
+</html>

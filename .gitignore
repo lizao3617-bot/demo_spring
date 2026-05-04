@@ -1,0 +1,21 @@
+# Compiled files
+*.class
+target/
+
+# IDE files
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.vscode/
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Application properties (if contains sensitive data)
+application-dev.properties

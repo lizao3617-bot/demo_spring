@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Запись на услугу</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; margin: 50px; }
+        .container { max-width: 500px; margin: auto; border: 1px solid #ddd; padding: 30px; border-radius: 10px; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; padding: 12px; margin-top: 20px; background: #ff69b4; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #ff1493; }
+        .info { background: #f0f0f0; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .error { color: red; font-size: 14px; }
+        .success { color: green; }
+        h2 { color: #ff69b4; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Заполните данные для записи</h2>
+    <div id="info" class="info">Загрузка...</div>
+
+    <form id="bookingForm">
+        <input type="hidden" id="serviceId">
+        <input type="hidden" id="masterId">
+
+        <label>Ваше имя:</label>
+        <input type="text" id="clientName" required>
+        <div class="error" id="nameError"></div>
+
+        <label>Телефон:</label>
+        <input type="tel" id="clientPhone" placeholder="+7-XXX-XXX-XX-XX" required>
+        <div class="error" id="phoneError"></div>
+
+        <label>Дата и время:</label>
+        <input type="datetime-local" id="appointmentTime" required>
+        <div class="error" id="dateError"></div>
+
+        <button type="button" onclick="submitBooking()">Записаться</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const serviceId = urlParams.get('serviceId');
+    const masterId = urlParams.get('masterId');
+
+    document.getElementById('serviceId').value = serviceId;
+    document.getElementById('masterId').value = masterId;
+
+    Promise.all([
+        fetch('/api/services/' + serviceId).then(r => r.json()),
+        fetch('/api/masters/' + masterId).then(r => r.json())
+    ]).then(([service, master]) => {
+        document.getElementById('info').innerHTML = `
+            <strong>Услуга: ${service.name}</strong><br/>
+            <strong>Мастер: ${master.fullName}</strong><br/>
+            <strong>Стоимость: ${service.cost} руб.</strong>
+        `;
+    });
+
+    function submitBooking() {
+        const clientName = document.getElementById('clientName').value;
+        const clientPhone = document.getElementById('clientPhone').value;
+        const appointmentTime = document.getElementById('appointmentTime').value;
+
+        document.getElementById('nameError').innerHTML = '';
+        document.getElementById('phoneError').innerHTML = '';
+        document.getElementById('dateError').innerHTML = '';
+
+        let hasError = false;
+        if (!clientName) {
+            document.getElementById('nameError').innerHTML = 'Введите ваше имя';
+            hasError = true;
+        }
+        if (!clientPhone) {
+            document.getElementById('phoneError').innerHTML = 'Введите телефон';
+            hasError = true;
+        }
+        if (!appointmentTime) {
+            document.getElementById('dateError').innerHTML = 'Выберите дату и время';
+            hasError = true;
+        }
+        if (hasError) return;
+
+        const data = {
+            serviceId: parseInt(serviceId),
+            masterId: parseInt(masterId),
+            clientName: clientName,
+            clientPhone: clientPhone,
+            appointmentTime: appointmentTime
+        };
+
+        fetch('/api/appointments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('result').innerHTML =
+                '<div class="success">✓ Запись успешно создана!<br/>' +
+                'Номер записи: ' + data.id + '<br/>' +
+                'Статус: ' + data.status + '</div>';
+            document.getElementById('bookingForm').reset();
+        })
+        .catch(error => {
+            document.getElementById('result').innerHTML =
+                '<div class="error">Ошибка при создании записи</div>';
+        });
+    }
+</script>
+</body>
+</html>

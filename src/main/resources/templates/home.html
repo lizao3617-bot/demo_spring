@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Салон красоты</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 20px; }
+        .btn { display: inline-block; padding: 10px 20px; margin: 10px; background: #ff69b4; color: white; text-decoration: none; border-radius: 5px; }
+        .logout { background: #dc3545; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Добро пожаловать в салон красоты!</h1>
+    <div>
+        <a href="/admin/services" class="btn">Управление услугами</a>
+        <a href="/admin/masters" class="btn">Управление мастерами</a>
+        <a href="/api/services" class="btn">API услуг</a>
+        <a href="/api/masters" class="btn">API мастеров</a>
+        <a href="/logout" class="btn logout">Выйти</a>
+    </div>
+</div>
+</body>
+</html>

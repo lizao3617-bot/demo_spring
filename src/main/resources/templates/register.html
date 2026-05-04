@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Регистрация</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #ff69b4; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        h1 { text-align: center; color: #ff69b4; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Регистрация нового пользователя</h1>
+    <form method="POST" action="/register">
+        <input type="text" name="username" placeholder="Имя пользователя" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <input type="text" name="fullName" placeholder="ФИО" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Телефон" required>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <p style="text-align:center; margin-top:20px">
+        Уже есть аккаунт? <a href="/login">Войти</a>
+    </p>
+</div>
+</body>
+</html>

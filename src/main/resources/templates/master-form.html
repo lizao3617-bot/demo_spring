@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Форма мастера</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; margin: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 20px; }
+        input { width: 100%; padding: 8px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { padding: 10px 20px; background: #ff69b4; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        .btn { display: inline-block; padding: 10px 20px; background: #666; color: white; text-decoration: none; border-radius: 5px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 id="title">Добавить мастера</h1>
+    <form id="masterForm">
+        <input type="hidden" id="id">
+        <label>ФИО:</label><input type="text" id="fullName" required>
+        <label>Должность:</label><input type="text" id="position" required>
+        <label>Телефон:</label><input type="text" id="phone" placeholder="+7-XXX-XXX-XX-XX" required>
+        <button type="submit">Сохранить</button>
+        <a href="/admin/masters" class="btn">Назад</a>
+    </form>
+</div>
+<script>
+    const id = new URLSearchParams(location.search).get('id');
+    if(id) {
+        document.getElementById('title').innerText = 'Редактировать мастера';
+        fetch('/api/masters/'+id).then(r=>r.json()).then(d=>{
+            document.getElementById('id').value = d.id;
+            document.getElementById('fullName').value = d.fullName;
+            document.getElementById('position').value = d.position;
+            document.getElementById('phone').value = d.phone;
+        });
+    }
+    document.getElementById('masterForm').onsubmit = async (e) => {
+        e.preventDefault();
+        await fetch('/admin/masters/save', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({
+                id: document.getElementById('id').value || null,
+                fullName: document.getElementById('fullName').value,
+                position: document.getElementById('position').value,
+                phone: document.getElementById('phone').value
+            })
+        });
+        location.href = '/admin/masters';
+    };
+</script>
+</body>
+</html>

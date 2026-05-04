@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Услуги салона</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+        }
+
+        .service {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: inline-block;
+            width: 280px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff69b4;
+        }
+
+        .cost {
+            color: green;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .duration {
+            color: gray;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back-btn">← На главную</a>
+    <h1>💅 Выберите услугу</h1>
+    <div id="servicesList" style="text-align: center;"></div>
+</div>
+
+<script>
+    fetch('/api/services')
+        .then(response => response.json())
+        .then(services => {
+            const container = document.getElementById('servicesList');
+            services.forEach(service => {
+                const div = document.createElement('div');
+                div.className = 'service';
+                div.onclick = () => {
+                    window.location.href = '/masters?serviceId=' + service.id;
+                };
+                div.innerHTML = `
+                    <div class="name">${service.name}</div>
+                    <div class="cost">${service.cost} ₽</div>
+                    <div class="duration">⏱ ${service.duration} мин</div>
+                `;
+                container.appendChild(div);
+            });
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мастера салона</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+        }
+
+        .master {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: inline-block;
+            width: 250px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .master:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff69b4;
+        }
+
+        .position {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .phone {
+            color: gray;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/services" class="back-btn">← Назад к услугам</a>
+    <h1>👩 Выберите мастера</h1>
+    <div id="mastersList" style="text-align: center;"></div>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const serviceId = urlParams.get('serviceId');
+
+    fetch('/api/masters')
+        .then(response => response.json())
+        .then(masters => {
+            const container = document.getElementById('mastersList');
+            masters.forEach(master => {
+                const div = document.createElement('div');
+                div.className = 'master';
+                div.onclick = () => {
+                    window.location.href = '/booking?serviceId=' + serviceId + '&masterId=' + master.id;
+                };
+                div.innerHTML = `
+                    <div class="name">${master.fullName}</div>
+                    <div class="position">${master.position}</div>
+                    <div class="phone">📞 ${master.phone}</div>
+                `;
+                container.appendChild(div);
+            });
+        });
+</script>
+</body>
+</html>

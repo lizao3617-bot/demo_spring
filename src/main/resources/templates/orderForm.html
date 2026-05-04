@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Оформление заказа</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h1>Оформление заказа</h1>
+<form method="POST" action="/orders">
+    <label>Имя:</label>
+    <input type="text" name="deliveryName" required/><br/>
+
+    <label>Улица:</label>
+    <input type="text" name="deliveryStreet" required/><br/>
+
+    <label>Город:</label>
+    <input type="text" name="deliveryCity" required/><br/>
+
+    <label>Область:</label>
+    <input type="text" name="deliveryState" required/><br/>
+
+    <label>Индекс:</label>
+    <input type="text" name="deliveryZip" required/><br/>
+
+    <label>Номер карты:</label>
+    <input type="text" name="ccNumber" required/><br/>
+
+    <label>Срок действия (MM/YY):</label>
+    <input type="text" name="ccExpiration" required/><br/>
+
+    <label>CVV:</label>
+    <input type="text" name="ccCVV" required/><br/>
+
+    <button type="submit">Подтвердить заказ</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Салон красоты - Пользователь</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 20px; }
+        .btn { display: inline-block; padding: 10px 20px; margin: 10px; background: #ff69b4; color: white; text-decoration: none; border-radius: 5px; }
+        .logout-btn { background: #dc3545; }
+        .role-badge { background: #28a745; color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="role-badge">👤 Роль: ПОЛЬЗОВАТЕЛЬ</div>
+    <h1>Добро пожаловать в салон красоты!</h1>
+    <p>Просмотр доступных услуг и мастеров</p>
+    <div>
+        <a href="/user/services" class="btn">Наши услуги</a>
+        <a href="/user/masters" class="btn">Наши мастера</a>
+        <a href="/logout" class="btn logout-btn">Выйти</a>
+    </div>
+</div>
+</body>
+</html>

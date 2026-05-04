@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Услуги</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { max-width: 1000px; margin: 50px auto; background: white; padding: 30px; border-radius: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #ff69b4; color: white; }
+        .btn { display: inline-block; padding: 10px 20px; background: #ff69b4; color: white; text-decoration: none; border-radius: 5px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Наши услуги</h1>
+    <table>
+        <thead><tr><th>ID</th><th>Название</th><th>Цена</th><th>Длительность</th></tr></thead>
+        <tbody id="servicesList"></tbody>
+    </table>
+    <a href="/user/home" class="btn">Назад</a>
+</div>
+<script>
+    fetch('/api/services').then(res=>res.json()).then(data=>{
+        const tbody = document.getElementById('servicesList');
+        data.forEach(s=>{
+            const row = tbody.insertRow();
+            row.insertCell(0).innerHTML = s.id;
+            row.insertCell(1).innerHTML = s.name;
+            row.insertCell(2).innerHTML = s.cost + ' руб';
+            row.insertCell(3).innerHTML = s.duration + ' мин';
+        });
+    });
+</script>
+</body>
+</html>

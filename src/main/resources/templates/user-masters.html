@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мастера</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { max-width: 1000px; margin: 50px auto; background: white; padding: 30px; border-radius: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #ff69b4; color: white; }
+        .btn { display: inline-block; padding: 10px 20px; background: #ff69b4; color: white; text-decoration: none; border-radius: 5px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Наши мастера</h1>
+    <table>
+        <thead><tr><th>ID</th><th>ФИО</th><th>Должность</th><th>Телефон</th></tr></thead>
+        <tbody id="mastersList"></tbody>
+    </table>
+    <a href="/user/home" class="btn">Назад</a>
+</div>
+<script>
+    fetch('/api/masters').then(res=>res.json()).then(data=>{
+        const tbody = document.getElementById('mastersList');
+        data.forEach(m=>{
+            const row = tbody.insertRow();
+            row.insertCell(0).innerHTML = m.id;
+            row.insertCell(1).innerHTML = m.fullName;
+            row.insertCell(2).innerHTML = m.position;
+            row.insertCell(3).innerHTML = m.phone;
+        });
+    });
+</script>
+</body>
+</html>
